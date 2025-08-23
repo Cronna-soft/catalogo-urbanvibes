@@ -1,6 +1,6 @@
 import { useState } from 'react' 
 import CampaignModal from './CampaignModal.jsx'
-import campaignData from '../../data/campaignData.json'
+import {campaign} from '../../data/campaignData.js'
 
 export const CampaignSection = () => {
 	const [activeCampaign, setActiveCampaign] = useState(null)
@@ -11,11 +11,11 @@ export const CampaignSection = () => {
 				<h2 className="text-3xl font-bold text-center mb-10">Campañas Destacadas</h2>
 
 				<div className="gallery-scroll max-w-[290px] md:max-w-lg lg:max-w-3xl xl:max-w-6xl px-4">
-						{campaignData.map((c) => (
+						{campaign.map((c) => (
 							<div
 								key={c.id} 
 								onClick={() => setActiveCampaign(c)}
-								className="gallery-items m-5 gap-10"
+								className="gallery-items m-5 gap-10 transition-tranform hover:scale-105 duration-300 cursor-pointer rounded-md"
 							>
 								<img
 					                src={`${c.cover || c.gallery[0]}?text=${c.title}`}

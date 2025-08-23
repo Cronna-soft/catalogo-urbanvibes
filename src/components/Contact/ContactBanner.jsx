@@ -1,10 +1,12 @@
+import contactHero from '../../assets/banner_contacto.webp'
+
 export const ContactBanner = () => {
 
 	return (
 		<img 
-			src="https://placehold.jp/0ff/ffffff/1000x1000.png?text=Imagen+carácteristica+de+la+marca.+Mostrando+las+redes+que+utiliza+la+marca" 
+			src={contactHero} 
 			alt="Banner de la marca con redes" 
-			className="w-full h-86 object-cover opacity-50"
+			className="w-full h-100 object-cover object-right md:object-bottom lg:object-center"
 		/>
 	)
 }

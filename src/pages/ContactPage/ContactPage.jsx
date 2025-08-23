@@ -8,7 +8,7 @@ export const ContactPage = () => {
 	const respuestaFormulario = "http://localhost:5173/gracias"
 
 	return (
-		<section className="relative bg-gray-100 min-h-screen">
+		<section className="relative bg-gray-100 sm:min-h-[80vh]">
 			{/*Imagen de fondo tipo banner*/}
 			<div className="absolute inset-0">
 

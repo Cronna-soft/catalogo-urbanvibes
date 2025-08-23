@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from 'react-router'
 import { ProductCard } from '../../components'
-import products from '../../data/products.json'
+import {products} from '../../data/products.js'
 
 export const ProductDetail = () => {
 	const { id, name } = useParams()

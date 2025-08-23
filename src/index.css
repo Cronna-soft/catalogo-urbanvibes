@@ -9,20 +9,22 @@
   --neon-color: #0ff;
 }
 
-@layer utilities {
+@Layer utilities {
   .animate-scroll {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 16rem;
-    animation: scroll-left 10s linear infinite;
+    display: flex;
+    gap: 5rem;
+    width: max-content;
+    animation: move 20s linear infinite;
+  }
+  @keyframes move {
+    0% { transform: translate(0); }
+    100% { transform: translate(-50%); }
   }
 
-  @keyframes scroll-left {
-    to { 
-      translate: calc(-4 * 16rem);
-    }
-  }
+  .margin { margin: 0 auto; }
+
 }
+
 
 * {
   scrollbar-color: 
@@ -78,7 +80,6 @@ button {
   flex-shrink: 0;
   scroll-snap-align: center;
 }
-
 
 .social-media {
   & .social-media-name {

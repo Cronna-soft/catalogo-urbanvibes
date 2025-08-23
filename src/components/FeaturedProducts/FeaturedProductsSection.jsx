@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import FeaturedProductsItem from './FeaturedProductsItem'
 import { CategoryProducts } from '../../components'
-import featuredProducts from '../../data/featuredProducts.json'
+import {products} from '../../data/products.js'
 
 export const FeaturedProductsSection = () => {
 	const [activeCategory, setActiveCategory] = useState("todas")
-
-	const filteredProducts = activeCategory === "todas" ? featuredProducts : featuredProducts.filter(p => p.category === activeCategory)
+	const featured = products.filter(f => f.featured === true)
+	const product = activeCategory === "todas" ? featured : featured.filter(p => p.category === activeCategory)
 
 	return (
 	 <section className="py-20 bg-gray-100 text-gray-800">
@@ -24,8 +24,8 @@ export const FeaturedProductsSection = () => {
 		 		</div>	
 
 		 		<div className="gallery-scroll flex px-6 py-3 gap-8 space-y-6">
-		 			{filteredProducts.map((product) => (
-		 				<FeaturedProductsItem key={product.id} product={product} />
+		 			{product.map((product, index) => (
+		 				<FeaturedProductsItem key={index} product={product} />
 		 			))}
 
 		 			{/*Último elemento y enlace a productos*/}

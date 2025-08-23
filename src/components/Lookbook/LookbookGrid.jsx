@@ -15,7 +15,7 @@ export const LookbookGrid = ({lookbook, onImageClick}) => {
 					viewport={{ once: true, amount: 0.2 }}
 				>
 					<img 
-						src={`${image}?text=${alt}`} 
+						src={image} 
 						alt={alt} 
 						className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-300"
 					/>

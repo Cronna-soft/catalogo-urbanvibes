@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { LookbookGrid } from '../../components'
-import lookbookData from '../../data/lookbookData.json'
+import {lookbook} from '../../data/lookbookData.js'
 
 export const Lookbook = () => {
 	const [selectedImage, setSelectedImage] = useState(null)
 
 	const [visibleCount, setVisibleCount] = useState(6)
-	const visibleImages = lookbookData.slice(0, visibleCount)
+	const visibleImages = lookbook.slice(0, visibleCount)
 
 	return (
-		<section className="py-12 px-6 max-w-6xl mx-auto">
+		<section className="min-h-screen py-12 px-6 max-w-6xl mx-auto flex flex-col items-center justify-center">
+
 			{/*MODAL IMAGEN DEL COMPONENTE*/}
 			{selectedImage && (
 
@@ -18,8 +19,8 @@ export const Lookbook = () => {
 					className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 cursor-pointer"
 				>
 					<img 
-						src={`${selectedImage.image}?text=${selectedImage.alt}`} 
-						alt={lookbookData.alt} 
+						src={selectedImage.image} 
+						alt={lookbook.alt} 
 						className="w-3xl max-h-[80vh] rounded-lg shadow-lg"
 					/>
 					
@@ -37,8 +38,8 @@ export const Lookbook = () => {
 			<LookbookGrid lookbook={visibleImages} onImageClick={setSelectedImage} />
 
 			{/*BOTON "VER MÁS*/}
-			{/*Paso una condicional que dice: "Si 'visibleCount' es menor que el ancho del listado 'lookbookData' es true."*/}
-			{visibleCount < lookbookData.length && (
+			{/*Paso una condicional que dice: "Si 'visibleCount' es menor que el ancho del listado 'lookbook' es true."*/}
+			{visibleCount < lookbook.length && (
 
 				<div className="text-center mt-8">
 					<button 
@@ -50,6 +51,7 @@ export const Lookbook = () => {
 				</div>
 
 			)}
+			
 		</section>	
 	)
 }

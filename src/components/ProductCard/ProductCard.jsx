@@ -5,10 +5,10 @@ export const ProductCard = ({product}) => {
 	const {id, name, image, description, price} = product
 
 	return (
- 			<Link to={`/producto/${name}/${id}`} key={id}>
- 				<div className="gallery-items w-[210px] bg-white rounded-xl shadow hover:shadow-lg transition">
+ 			<Link to={`/producto/${name}/${id}#`} key={id}>
+ 				<div className="gallery-items w-[250px] sm:w-[210px] xl:w-auto bg-white rounded-xl shadow hover:shadow-lg transition margin">
  					<img 
- 						src={`${image}?text=${name}`} 
+ 						src={image} 
  						alt={name} 
  						className="w-full h-64 object-cover rounded-md mb-4"
  					/>
