@@ -5,5 +5,5 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: "/catalogo-urbanvibes/"
+  base: "/" // Se reemplazó "/catalogo-urbanvibes/" por "/", este cambio es solo para Cloudflare
 })
